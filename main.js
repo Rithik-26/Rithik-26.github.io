@@ -102,7 +102,7 @@
 
   /* ----- Nav: border on scroll, active link ----- */
   const nav = $("nav");
-  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), { passive: true });
+  addEventListener("scroll", () => { nav.classList.toggle("scrolled", scrollY > 10); nav.classList.toggle("past-hero", scrollY > innerHeight * 0.6); }, { passive: true });
   const links2 = [...document.querySelectorAll(".nav__links a")];
   const spy = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) links2.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
