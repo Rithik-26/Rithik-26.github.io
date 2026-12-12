@@ -8,9 +8,9 @@ const SITE = {
   tagline: "",
   rotating: [
     "secure infrastructure.",
+    "systems that scale.",
     "pipelines that ship reliably.",
-    "reusable terraform modules.",
-    "systems that scale."
+    "terraform modules."
   
   ],
   location: "Coimbatore, India",

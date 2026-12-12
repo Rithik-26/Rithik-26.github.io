@@ -173,7 +173,6 @@ main, header, footer, nav { position: relative; z-index: 1; }
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .nav__links { display: none; }
-  .nav__links::-webkit-scrollbar { display: none; }
   .nav { justify-content: space-between; }
   .section { padding: 90px 22px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
