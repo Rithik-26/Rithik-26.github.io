@@ -17,7 +17,7 @@ const SITE = {
   email: "rithikr082@gmail.com",
   phone: "+91 73396 56790",
   linkedin: "https://linkedin.com/in/rithiks26",
-  github: "",              // add e.g. "https://github.com/yourname" to show a GitHub link
+  github: "https://github.com/Rithik-26",              // add e.g. "https://github.com/yourname" to show a GitHub link
   resumeFile: "",          // drop your PDF in /assets and put e.g. "assets/Resume.pdf" to show a download button
 
   about: [

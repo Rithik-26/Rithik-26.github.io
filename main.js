@@ -55,12 +55,11 @@
     <div class="edu__item"><div>${esc(e.degree)} · ${esc(e.school)}</div><span>${esc(e.year)}</span></div>`).join("")
     + `<div class="edu__item"><div>Languages</div><span>${S.languages.map(esc).join(" · ")}</span></div>`;
 
-  $("mailLink").href = `mailto:${S.email}`;
-  $("mailLink").textContent = S.email;
   const links = [];
+  if (S.email) links.push(`<a class="btn btn--solid" href="mailto:${esc(S.email)}">Email ${arrow}</a>`);
+  if (S.phone) links.push(`<a class="btn btn--ghost" href="tel:${esc(S.phone.replace(/[^+\d]/g, ""))}">Call ${arrow}</a>`);
   if (S.linkedin) links.push(`<a class="btn btn--ghost" href="${esc(S.linkedin)}" target="_blank" rel="noopener">LinkedIn ${arrow}</a>`);
   if (S.github) links.push(`<a class="btn btn--ghost" href="${esc(S.github)}" target="_blank" rel="noopener">GitHub ${arrow}</a>`);
-  if (S.phone) links.push(`<a class="btn btn--ghost" href="tel:${esc(S.phone.replace(/[^+\d]/g, ""))}">${esc(S.phone)}</a>`);
   $("contactRow").innerHTML = links.join("");
   $("footerText").textContent = `© ${new Date().getFullYear()} ${S.name} · ${S.location}`;
 
@@ -119,6 +118,19 @@
     el.style.setProperty("--x", e.clientX - r.left + "px");
     el.style.setProperty("--y", e.clientY - r.top + "px");
   }));
+
+  /* ----- Mobile menu ----- */
+  const burger = $("burger"), menu = $("menu");
+  const setMenu = (open) => {
+    menu.classList.toggle("open", open);
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open);
+    document.body.classList.toggle("menu-open", open);
+  };
+  burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  matchMedia("(min-width: 861px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
   /* ----- Theme toggle ----- */
   $("themeBtn").addEventListener("click", () => {

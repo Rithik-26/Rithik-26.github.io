@@ -61,6 +61,23 @@ main, header, footer, nav { position: relative; z-index: 1; }
 .theme { background: none; border: 0; color: var(--muted); cursor: pointer; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; transition: color .2s, background .2s; }
 .theme:hover { color: var(--text); background: var(--line); }
 
+/* ---------- Mobile menu ---------- */
+.burger { display: none; width: 32px; height: 32px; background: none; border: 0; cursor: pointer; position: relative; }
+.burger span { position: absolute; left: 7px; top: 15px; width: 18px; height: 2px; border-radius: 2px; background: var(--text); transition: transform .35s var(--ease); }
+.burger span:first-child { transform: translateY(-4px); }
+.burger span:last-child { transform: translateY(4px); }
+.burger.open span:first-child { transform: rotate(45deg); }
+.burger.open span:last-child { transform: rotate(-45deg); }
+.menu {
+  position: fixed; inset: 0; z-index: 40; display: none;
+  flex-direction: column; justify-content: center; align-items: center; gap: 6px;
+  background: var(--bg); opacity: 0; visibility: hidden;
+  transition: opacity .35s var(--ease), visibility .35s;
+}
+.menu.open { opacity: 1; visibility: visible; }
+.menu a { font-size: clamp(32px, 9vw, 44px); font-weight: 700; letter-spacing: -.04em; padding: 8px 0; }
+body.menu-open { overflow: hidden; }
+
 /* ---------- Hero ---------- */
 .hero {
   min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -173,6 +190,9 @@ main, header, footer, nav { position: relative; z-index: 1; }
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .nav__links { display: none; }
+  .theme { margin-left: auto; }
+  .burger { display: block; }
+  .menu { display: flex; }
   .nav { justify-content: space-between; }
   .section { padding: 90px 22px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
