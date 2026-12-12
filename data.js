@@ -7,9 +7,9 @@ const SITE = {
   title: "DevOps Engineer",
   tagline: "",
   rotating: [
-    "secure cloud infrastructure.",
+    "secure infrastructure.",
     "pipelines that ship reliably.",
-    "alerts that set themselves up.",
+    "reusable terraform modules.",
     "systems that scale."
   
   ],
